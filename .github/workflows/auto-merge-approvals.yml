@@ -1,0 +1,32 @@
+# Merges a pull request with the auto-merge-approvals label once its head is approved and every check on it passed.
+# CodeRabbit's approval of the head counts even when it came before the label; an approval from anyone with write
+# access counts only when it came after the label. The shared workflow holds the rules:
+# https://github.com/protobase-community/.github/blob/main/.github/workflows/auto-merge-approvals.yml
+# A merge with GITHUB_TOKEN starts no workflow, so it then starts ci.yml on the default branch.
+name: auto-merge-approvals
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] nothing from the pull request runs
+    types: [labeled, ready_for_review, unlabeled]
+  pull_request_review:
+    types: [submitted, dismissed]
+  # This repository's CI workflows, by name. Never list auto-merge-approvals itself.
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+  check_suite:
+    types: [completed]
+  status:
+
+permissions:
+  actions: write
+  checks: read
+  contents: write
+  pull-requests: write
+  statuses: read
+
+jobs:
+  merge:
+    uses: protobase-community/.github/.github/workflows/auto-merge-approvals.yml@main # zizmor: ignore[unpinned-uses] main is the reviewed version
+    with:
+      dispatch-after-merge: ci.yml
