@@ -41,6 +41,7 @@ Your first table, a list of customers for example:
 2. Run `bun run protobase scaffold <connection string> --ui` to write `config/customers/data.ts` and
    `config/customers/ui.ts` from the table, or write them yourself.
 3. Export them from `config/index.ts`: `export * from './customers/data'` and `export * from './customers/ui'`.
+   Remove `resources: 'none'` from `protobase.config.ts`.
 4. `bun run dev` shows the new list and record page.
 
 - **Tables and screens.** Each table's data config is in `config/<name>/data.ts` (fields, validation, who may read
@@ -72,20 +73,18 @@ GitHub repository**. Protobase keeps the app in sync with the repository and dep
 `config/<name>/data.ts` and its screens in `config/<name>/ui.ts`, all exported from `config/index.ts`, and
 `protobase dev` and `protobase serve` serve the API and the app from them.
 
-- Tested with Protobase **0.139.0**, and CI runs against it. The app is bundled: the `@protobase/*` packages are dev
-  dependencies in the caret range of that release, and dev, the build and the `db:*` scripts (`protobase run`) use the
+- Tested with Protobase **0.158.1**, and CI runs against it. The app is bundled: the `@protobase/*` packages are dev
+  dependencies in the caret range of that release, and dev, the build and the database commands use the
   CLI's own copies, so a newer CLI within the range updates the app with no change to its files. `tsconfig.json`
-  extends the `.protobase/tsconfig.json` that `protobase types` writes, so the editor types the CLI's copies too. To move a copy of your own outside the range, set the new range on each `@protobase/*` package, run `bun install`, then `bun run typecheck`,
-  `bun run test` and `bun run build`. The [release notes](https://github.com/PrototeamHQ/protobase/releases) say what changed.
+  extends the `.protobase/tsconfig.json` that `protobase types` writes, so the editor types the CLI's copies too.
+  To move a copy of your own outside the range, set the new range on each `@protobase/*` package, run `bun install`,
+  then run `bun run protobase migration` and commit the snapshot and any migrations it writes. `bun run db:migrate`
+  applies the SQL files and the framework steps recorded in the snapshot. Run the same checks as CI before
+  deploying. The [release notes](https://github.com/PrototeamHQ/protobase/releases) say what changed.
   [Versioning](https://docs.protobase.net/reference/versioning/) says how bundled and locked apps differ.
 - Docs: [docs.protobase.net](https://docs.protobase.net). Source and issues: [PrototeamHQ/protobase](https://github.com/PrototeamHQ/protobase).
 - This app started as an example in Protobase's repository; its history came with it.
 - The same app is the `scratch` preset that new Protobase apps can start from ([`@protobase/presets`](https://github.com/PrototeamHQ/protobase/tree/main/packages/presets)).
-
-## Notes
-
-It has no resources, so `protobase doctor` refuses it until the first change adds one; `bun run doctor` passes with
-nothing to check until then.
 
 ## Contributing
 

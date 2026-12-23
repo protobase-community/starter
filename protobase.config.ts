@@ -3,6 +3,7 @@ import { defineConfig } from '@protobase/config'
 // The whole app, as one object; it grows as the app does. Its resources are found in config/. Its address and secret
 // are Protobase's defaults, PROTOBASE_URL and PROTOBASE_SECRET (see .env.example).
 export default defineConfig({
+  resources: 'none',
   auth: {
     // No defaultRole on purpose: every account is created with an explicit role (`protobase users create --role`).
     roles: ['admin'],
