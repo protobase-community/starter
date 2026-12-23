@@ -38,11 +38,10 @@ You can also fork it to contribute back, or start from it with `git clone https:
 Your first table, a list of customers for example:
 
 1. Write the migration `db/migrations/010_customers.sql`, numbered after the auth migrations, and run `bun run db:migrate`.
-2. Run `bun run protobase scaffold <connection string> --ui` to write `config/customers/data.ts` and
-   `config/customers/ui.ts` from the table, or write them yourself.
-3. Export them from `config/index.ts`: `export * from './customers/data'` and `export * from './customers/ui'`.
-   Remove `resources: 'none'` from `protobase.config.ts`.
-4. `bun run dev` shows the new list and record page.
+2. Run `bun run protobase scaffold <connection string> public.customers --ui` to generate and export
+   `config/customers/data.ts` and `config/customers/ui.ts` for that table. If you write them yourself, export
+   both from `config/index.ts`.
+3. `bun run dev` shows the new list and record page.
 
 - **Tables and screens.** Each table's data config is in `config/<name>/data.ts` (fields, validation, who may read
   and change what) and its screens in `config/<name>/ui.ts` (lists, filters, record pages), all exported from
@@ -50,7 +49,7 @@ Your first table, a list of customers for example:
   references.
 - **Database changes.** Add a migration in `db/migrations/`, numbered after the last one, and run
   `bun run db:migrate`. Never edit a migration that has run. For a new table, `bun run protobase scaffold
-  <connection string> --ui` reads the database and writes its `data.ts` and `ui.ts`, which you then adjust.
+  <connection string> <schema.table> --ui` reads the table and writes its `data.ts` and `ui.ts`, which you then adjust.
 - **Sign-in and accounts** are the `auth` of `protobase.config.ts`, on Better Auth ([Login](https://docs.protobase.net/reference/auth/)).
 - **Coding agents.** [AGENTS.md](AGENTS.md) holds the rules an assistant follows when it changes the app.
 - **Data from anywhere.** `test/locales.test.ts` checks that a first table like the customers above takes names,
@@ -85,6 +84,11 @@ GitHub repository**. Protobase keeps the app in sync with the repository and dep
 - Docs: [docs.protobase.net](https://docs.protobase.net). Source and issues: [PrototeamHQ/protobase](https://github.com/PrototeamHQ/protobase).
 - This app started as an example in Protobase's repository; its history came with it.
 - The same app is the `scratch` preset that new Protobase apps can start from ([`@protobase/presets`](https://github.com/PrototeamHQ/protobase/tree/main/packages/presets)).
+
+## Notes
+
+It has no resources, so `protobase doctor` refuses it until the first change adds one; `bun run doctor` passes with
+nothing to check until then.
 
 ## Contributing
 

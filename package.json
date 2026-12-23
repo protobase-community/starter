@@ -16,7 +16,7 @@
     "db:up": "test -f .env || cp .env.example .env; docker compose up -d --wait",
     "db:down": "docker compose down",
     "db:migrate": "protobase migrate",
-    "doctor": "protobase doctor",
+    "doctor": "protobase run db/doctor.ts",
     "typecheck": "protobase types && tsc --noEmit",
     "test": "protobase types && vitest run",
     "protobase": "protobase",
