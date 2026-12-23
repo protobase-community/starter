@@ -38,10 +38,10 @@ You can also fork it to contribute back, or start from it with `git clone https:
 Your first table, a list of customers for example:
 
 1. Write the migration `db/migrations/010_customers.sql`, numbered after the auth migrations, and run `bun run db:migrate`.
-2. Run `bun run protobase scaffold <connection string> --ui` to write `config/customers/data.ts` and
-   `config/customers/ui.ts` from the table, or write them yourself.
-3. Export them from `config/index.ts`: `export * from './customers/data'` and `export * from './customers/ui'`.
-4. `bun run dev` shows the new list and record page.
+2. Run `bun run protobase scaffold <connection string> public.customers --ui` to generate and export
+   `config/customers/data.ts` and `config/customers/ui.ts` for that table. If you write them yourself, export
+   both from `config/index.ts`.
+3. `bun run dev` shows the new list and record page.
 
 - **Tables and screens.** Each table's data config is in `config/<name>/data.ts` (fields, validation, who may read
   and change what) and its screens in `config/<name>/ui.ts` (lists, filters, record pages), all exported from
@@ -49,7 +49,7 @@ Your first table, a list of customers for example:
   references.
 - **Database changes.** Add a migration in `db/migrations/`, numbered after the last one, and run
   `bun run db:migrate`. Never edit a migration that has run. For a new table, `bun run protobase scaffold
-  <connection string> --ui` reads the database and writes its `data.ts` and `ui.ts`, which you then adjust.
+  <connection string> <schema.table> --ui` reads the table and writes its `data.ts` and `ui.ts`, which you then adjust.
 - **Sign-in and accounts** are the `auth` of `protobase.config.ts`, on Better Auth ([Login](https://docs.protobase.net/reference/auth/)).
 - **Coding agents.** [AGENTS.md](AGENTS.md) holds the rules an assistant follows when it changes the app.
 - **Data from anywhere.** `test/locales.test.ts` checks that a first table like the customers above takes names,
@@ -72,11 +72,14 @@ GitHub repository**. Protobase keeps the app in sync with the repository and dep
 `config/<name>/data.ts` and its screens in `config/<name>/ui.ts`, all exported from `config/index.ts`, and
 `protobase dev` and `protobase serve` serve the API and the app from them.
 
-- Tested with Protobase **0.139.0**, and CI runs against it. The app is bundled: the `@protobase/*` packages are dev
-  dependencies in the caret range of that release, and dev, the build and the `db:*` scripts (`protobase run`) use the
+- Tested with Protobase **0.158.1**, and CI runs against it. The app is bundled: the `@protobase/*` packages are dev
+  dependencies in the caret range of that release, and dev, the build and the database commands use the
   CLI's own copies, so a newer CLI within the range updates the app with no change to its files. `tsconfig.json`
-  extends the `.protobase/tsconfig.json` that `protobase types` writes, so the editor types the CLI's copies too. To move a copy of your own outside the range, set the new range on each `@protobase/*` package, run `bun install`, then `bun run typecheck`,
-  `bun run test` and `bun run build`. The [release notes](https://github.com/PrototeamHQ/protobase/releases) say what changed.
+  extends the `.protobase/tsconfig.json` that `protobase types` writes, so the editor types the CLI's copies too.
+  To move a copy of your own outside the range, set the new range on each `@protobase/*` package, run `bun install`,
+  then run `bun run protobase migration` and commit the snapshot and any migrations it writes. `bun run db:migrate`
+  applies the SQL files and the framework steps recorded in the snapshot. Run the same checks as CI before
+  deploying. The [release notes](https://github.com/PrototeamHQ/protobase/releases) say what changed.
   [Versioning](https://docs.protobase.net/reference/versioning/) says how bundled and locked apps differ.
 - Docs: [docs.protobase.net](https://docs.protobase.net). Source and issues: [PrototeamHQ/protobase](https://github.com/PrototeamHQ/protobase).
 - This app started as an example in Protobase's repository; its history came with it.

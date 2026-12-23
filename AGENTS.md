@@ -6,17 +6,16 @@ first change adds its first tables and resources.
 
 ## Database changes
 
-- Every schema change is a new migration file in `db/migrations/`, numbered after the last one (`010_customers.sql`
+- Every app schema change is a new migration file in `db/migrations/`, numbered after the last one (`010_customers.sql`
   after the auth migrations). Never edit or remove a migration that exists: it has already run on the live database.
 - Expand only, where possible: add tables, columns and indexes, and keep what the running app still reads. Rename or
   drop only when asked to, once nothing uses it.
-- A migration Protobase writes on an update, with `protobase migration` or `protobase auth migration`, is committed as
-  written, the `auth` schema's changes and the drops of Protobase's own records included: Protobase owns those objects
-  and orders their changes, and marks with `protobase:breaks-older-code` one the version before cannot restart on.
+- Commit the snapshot and any SQL that `protobase migration` writes as generated. Protobase owns and orders the
+  framework's schema changes, including `auth`, and marks changes that prevent older code from restarting.
 
 ## Never touch
 
-- `auth/` and the `auth` schema, by hand: sign-in and accounts. Only the migrations Protobase writes change it.
+- `auth/` and the `auth` schema, by hand: sign-in and accounts. Protobase manages these changes.
 - `.github/workflows/`.
 
 ## Scripts
