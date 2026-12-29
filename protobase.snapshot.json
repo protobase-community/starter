@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "protobaseVersion": "0.158.1",
+  "protobaseVersion": "0.171.0",
   "endsAt": {
-    "id": "ff314f1e-9438-4151-bf15-08a50866a141",
+    "id": "5b8736b6-ad2f-470f-b9dd-770c071172d2",
     "after": "21578096-6677-495e-8dc1-73b2e6af0e89"
   },
-  "modelHash": "c0ad3c1187e5f495a04c6bf808715e9ab1a0027489fe4aac5b3fdc53cea464de",
+  "modelHash": "dfbeba26b62a9e40aa6d5e9e2dae194009a87a543f5594b8df4848340cf4b6c5",
   "model": {
     "auth": {
       "schema": "auth",
@@ -247,80 +247,9 @@
               }
             }
           }
-        }
-      }
-    },
-    "modules": {
-      "limits": {
-        "lastStep": 2,
-        "replaceables": {}
-      }
-    }
-  },
-  "decisions": {
-    "modules": {
-      "kept": [
-        {
-          "module": "mail_senders",
-          "step": 5,
-          "tables": {
-            "mail_sender": {
-              "name": "mail_sender",
-              "scope": "global",
-              "columns": {
-                "user_id": "user_id",
-                "address": "address",
-                "name": "name",
-                "shared": "shared",
-                "shared_at": "shared_at",
-                "signature": "signature",
-                "is_default": "is_default",
-                "created_at": "created_at",
-                "connection_id": "connection_id",
-                "address_key": "address_key",
-                "typed_at": "typed_at",
-                "listed_at": "listed_at",
-                "provider_state": "provider_state",
-                "provider_state_read_at": "provider_state_read_at",
-                "removed_at": "removed_at"
-              },
-              "indexes": {
-                "mail_sender_default_idx": "mail_sender_default_idx",
-                "mail_sender_shared_idx": "mail_sender_shared_idx",
-                "mail_sender_connection_address_uidx": "mail_sender_connection_address_uidx",
-                "mail_sender_user_address_idx": "mail_sender_user_address_idx",
-                "mail_sender_shared_at_idx": "mail_sender_shared_at_idx"
-              }
-            },
-            "mail_sender_verification": {
-              "name": "mail_sender_verification",
-              "scope": "global",
-              "columns": {
-                "sender_id": "sender_id",
-                "verifier": "verifier",
-                "state": "state",
-                "secret_hash": "secret_hash",
-                "created_at": "created_at",
-                "expires_at": "expires_at",
-                "next_check_at": "next_check_at",
-                "settled_at": "settled_at",
-                "valid_until": "valid_until",
-                "error_code": "error_code",
-                "error": "error"
-              },
-              "indexes": {
-                "mail_sender_verification_pending_uidx": "mail_sender_verification_pending_uidx",
-                "mail_sender_verification_secret_uidx": "mail_sender_verification_secret_uidx",
-                "mail_sender_verification_due_idx": "mail_sender_verification_due_idx",
-                "mail_sender_verification_expiry_idx": "mail_sender_verification_expiry_idx",
-                "mail_sender_verification_sender_idx": "mail_sender_verification_sender_idx"
-              }
-            }
-          }
         },
-        {
-          "module": "mcp",
-          "step": 1,
+        "mcp": {
+          "lastStep": 2,
           "tables": {
             "oauth_client": {
               "name": "oauth_client",
@@ -483,6 +412,119 @@
                 "expires_at": "expires_at"
               },
               "indexes": {}
+            },
+            "session_audience": {
+              "name": "session_audience",
+              "scope": "global",
+              "columns": {
+                "session_id": "session_id",
+                "audience": "audience",
+                "subject": "subject",
+                "created_at": "created_at"
+              },
+              "indexes": {
+                "session_audience_session_id_audience_uidx": "session_audience_session_id_audience_uidx"
+              }
+            }
+          }
+        },
+        "platform_devices": {
+          "lastStep": 1,
+          "tables": {
+            "refused_account": {
+              "name": "refused_account",
+              "scope": "global",
+              "columns": {
+                "provider_id": "provider_id",
+                "account_id": "account_id",
+                "user_id": "user_id",
+                "created_at": "created_at"
+              },
+              "indexes": {
+                "refused_account_user_id_idx": "refused_account_user_id_idx"
+              }
+            },
+            "device_session": {
+              "name": "device_session",
+              "scope": "global",
+              "columns": {
+                "session_id": "session_id",
+                "account_id": "account_id",
+                "created_at": "created_at"
+              },
+              "indexes": {
+                "device_session_account_id_idx": "device_session_account_id_idx"
+              }
+            }
+          }
+        }
+      }
+    },
+    "modules": {
+      "limits": {
+        "lastStep": 2,
+        "replaceables": {}
+      }
+    }
+  },
+  "decisions": {
+    "modules": {
+      "kept": [
+        {
+          "module": "mail_senders",
+          "step": 5,
+          "tables": {
+            "mail_sender": {
+              "name": "mail_sender",
+              "scope": "global",
+              "columns": {
+                "user_id": "user_id",
+                "address": "address",
+                "name": "name",
+                "shared": "shared",
+                "shared_at": "shared_at",
+                "signature": "signature",
+                "is_default": "is_default",
+                "created_at": "created_at",
+                "connection_id": "connection_id",
+                "address_key": "address_key",
+                "typed_at": "typed_at",
+                "listed_at": "listed_at",
+                "provider_state": "provider_state",
+                "provider_state_read_at": "provider_state_read_at",
+                "removed_at": "removed_at"
+              },
+              "indexes": {
+                "mail_sender_default_idx": "mail_sender_default_idx",
+                "mail_sender_shared_idx": "mail_sender_shared_idx",
+                "mail_sender_connection_address_uidx": "mail_sender_connection_address_uidx",
+                "mail_sender_user_address_idx": "mail_sender_user_address_idx",
+                "mail_sender_shared_at_idx": "mail_sender_shared_at_idx"
+              }
+            },
+            "mail_sender_verification": {
+              "name": "mail_sender_verification",
+              "scope": "global",
+              "columns": {
+                "sender_id": "sender_id",
+                "verifier": "verifier",
+                "state": "state",
+                "secret_hash": "secret_hash",
+                "created_at": "created_at",
+                "expires_at": "expires_at",
+                "next_check_at": "next_check_at",
+                "settled_at": "settled_at",
+                "valid_until": "valid_until",
+                "error_code": "error_code",
+                "error": "error"
+              },
+              "indexes": {
+                "mail_sender_verification_pending_uidx": "mail_sender_verification_pending_uidx",
+                "mail_sender_verification_secret_uidx": "mail_sender_verification_secret_uidx",
+                "mail_sender_verification_due_idx": "mail_sender_verification_due_idx",
+                "mail_sender_verification_expiry_idx": "mail_sender_verification_expiry_idx",
+                "mail_sender_verification_sender_idx": "mail_sender_verification_sender_idx"
+              }
             }
           }
         },
@@ -561,37 +603,6 @@
               }
             }
           }
-        },
-        {
-          "module": "platform_devices",
-          "step": 1,
-          "tables": {
-            "refused_account": {
-              "name": "refused_account",
-              "scope": "global",
-              "columns": {
-                "provider_id": "provider_id",
-                "account_id": "account_id",
-                "user_id": "user_id",
-                "created_at": "created_at"
-              },
-              "indexes": {
-                "refused_account_user_id_idx": "refused_account_user_id_idx"
-              }
-            },
-            "device_session": {
-              "name": "device_session",
-              "scope": "global",
-              "columns": {
-                "session_id": "session_id",
-                "account_id": "account_id",
-                "created_at": "created_at"
-              },
-              "indexes": {
-                "device_session_account_id_idx": "device_session_account_id_idx"
-              }
-            }
-          }
         }
       ],
       "archived": []
@@ -628,6 +639,12 @@
       "auth.auth_steps.module",
       "auth.auth_steps.step",
       "auth.auth_steps.target",
+      "auth.device_session",
+      "auth.device_session.account_id",
+      "auth.device_session.created_at",
+      "auth.device_session.id",
+      "auth.device_session.session_id",
+      "auth.device_session_account_id_idx",
       "auth.jwks",
       "auth.jwks.alg",
       "auth.jwks.created_at",
@@ -636,6 +653,128 @@
       "auth.jwks.id",
       "auth.jwks.private_key",
       "auth.jwks.public_key",
+      "auth.oauth_access_token",
+      "auth.oauth_access_token.authorization_code_id",
+      "auth.oauth_access_token.client_id",
+      "auth.oauth_access_token.confirmation",
+      "auth.oauth_access_token.created_at",
+      "auth.oauth_access_token.expires_at",
+      "auth.oauth_access_token.id",
+      "auth.oauth_access_token.reference_id",
+      "auth.oauth_access_token.refresh_id",
+      "auth.oauth_access_token.requested_user_info_claims",
+      "auth.oauth_access_token.resources",
+      "auth.oauth_access_token.revoked",
+      "auth.oauth_access_token.scopes",
+      "auth.oauth_access_token.session_id",
+      "auth.oauth_access_token.token",
+      "auth.oauth_access_token.user_id",
+      "auth.oauth_access_token_authorization_code_id_idx",
+      "auth.oauth_access_token_client_id_idx",
+      "auth.oauth_access_token_refresh_id_idx",
+      "auth.oauth_access_token_session_id_idx",
+      "auth.oauth_access_token_user_id_idx",
+      "auth.oauth_client",
+      "auth.oauth_client.application_type",
+      "auth.oauth_client.backchannel_logout_session_required",
+      "auth.oauth_client.backchannel_logout_uri",
+      "auth.oauth_client.client_credentials_scopes",
+      "auth.oauth_client.client_discovery_id",
+      "auth.oauth_client.client_id",
+      "auth.oauth_client.client_secret",
+      "auth.oauth_client.contacts",
+      "auth.oauth_client.created_at",
+      "auth.oauth_client.disabled",
+      "auth.oauth_client.dpop_bound_access_tokens",
+      "auth.oauth_client.enable_end_session",
+      "auth.oauth_client.grant_types",
+      "auth.oauth_client.icon",
+      "auth.oauth_client.id",
+      "auth.oauth_client.jwks",
+      "auth.oauth_client.jwks_uri",
+      "auth.oauth_client.metadata",
+      "auth.oauth_client.name",
+      "auth.oauth_client.policy",
+      "auth.oauth_client.post_logout_redirect_uris",
+      "auth.oauth_client.redirect_uris",
+      "auth.oauth_client.reference_id",
+      "auth.oauth_client.require_pkce",
+      "auth.oauth_client.response_types",
+      "auth.oauth_client.scopes",
+      "auth.oauth_client.skip_consent",
+      "auth.oauth_client.software_id",
+      "auth.oauth_client.software_statement",
+      "auth.oauth_client.software_version",
+      "auth.oauth_client.subject_type",
+      "auth.oauth_client.token_endpoint_auth_method",
+      "auth.oauth_client.tos",
+      "auth.oauth_client.updated_at",
+      "auth.oauth_client.uri",
+      "auth.oauth_client.user_id",
+      "auth.oauth_client_assertion",
+      "auth.oauth_client_assertion.expires_at",
+      "auth.oauth_client_assertion.id",
+      "auth.oauth_client_resource",
+      "auth.oauth_client_resource.client_id",
+      "auth.oauth_client_resource.created_at",
+      "auth.oauth_client_resource.id",
+      "auth.oauth_client_resource.metadata",
+      "auth.oauth_client_resource.resource_id",
+      "auth.oauth_client_resource_client_id_idx",
+      "auth.oauth_client_resource_client_id_resource_id_uidx",
+      "auth.oauth_client_resource_resource_id_idx",
+      "auth.oauth_client_user_id_idx",
+      "auth.oauth_consent",
+      "auth.oauth_consent.client_id",
+      "auth.oauth_consent.created_at",
+      "auth.oauth_consent.id",
+      "auth.oauth_consent.reference_id",
+      "auth.oauth_consent.requested_user_info_claims",
+      "auth.oauth_consent.resources",
+      "auth.oauth_consent.scopes",
+      "auth.oauth_consent.updated_at",
+      "auth.oauth_consent.user_id",
+      "auth.oauth_consent_client_id_idx",
+      "auth.oauth_consent_user_id_idx",
+      "auth.oauth_refresh_token",
+      "auth.oauth_refresh_token.auth_time",
+      "auth.oauth_refresh_token.authorization_code_id",
+      "auth.oauth_refresh_token.client_id",
+      "auth.oauth_refresh_token.confirmation",
+      "auth.oauth_refresh_token.created_at",
+      "auth.oauth_refresh_token.expires_at",
+      "auth.oauth_refresh_token.id",
+      "auth.oauth_refresh_token.reference_id",
+      "auth.oauth_refresh_token.requested_user_info_claims",
+      "auth.oauth_refresh_token.resources",
+      "auth.oauth_refresh_token.revoked",
+      "auth.oauth_refresh_token.rotated_at",
+      "auth.oauth_refresh_token.rotation_replay_expires_at",
+      "auth.oauth_refresh_token.rotation_replay_response",
+      "auth.oauth_refresh_token.scopes",
+      "auth.oauth_refresh_token.session_id",
+      "auth.oauth_refresh_token.token",
+      "auth.oauth_refresh_token.user_id",
+      "auth.oauth_refresh_token_authorization_code_id_idx",
+      "auth.oauth_refresh_token_client_id_idx",
+      "auth.oauth_refresh_token_session_id_idx",
+      "auth.oauth_refresh_token_user_id_idx",
+      "auth.oauth_resource",
+      "auth.oauth_resource.access_token_ttl",
+      "auth.oauth_resource.allowed_scopes",
+      "auth.oauth_resource.created_at",
+      "auth.oauth_resource.custom_claims",
+      "auth.oauth_resource.disabled",
+      "auth.oauth_resource.dpop_bound_access_tokens_required",
+      "auth.oauth_resource.id",
+      "auth.oauth_resource.identifier",
+      "auth.oauth_resource.metadata",
+      "auth.oauth_resource.name",
+      "auth.oauth_resource.policy_version",
+      "auth.oauth_resource.refresh_token_ttl",
+      "auth.oauth_resource.signing_algorithm",
+      "auth.oauth_resource.signing_key_id",
+      "auth.oauth_resource.updated_at",
       "auth.passkey",
       "auth.passkey.aaguid",
       "auth.passkey.backed_up",
@@ -652,6 +791,13 @@
       "auth.passkey_credential_id_idx",
       "auth.passkey_rp_id_idx",
       "auth.passkey_user_id_idx",
+      "auth.refused_account",
+      "auth.refused_account.account_id",
+      "auth.refused_account.created_at",
+      "auth.refused_account.id",
+      "auth.refused_account.provider_id",
+      "auth.refused_account.user_id",
+      "auth.refused_account_user_id_idx",
       "auth.session",
       "auth.session.active_role",
       "auth.session.created_at",
@@ -666,6 +812,13 @@
       "auth.session.updated_at",
       "auth.session.user_agent",
       "auth.session.user_id",
+      "auth.session_audience",
+      "auth.session_audience.audience",
+      "auth.session_audience.created_at",
+      "auth.session_audience.id",
+      "auth.session_audience.session_id",
+      "auth.session_audience.subject",
+      "auth.session_audience_session_id_audience_uidx",
       "auth.session_sign_in_sid_idx",
       "auth.session_user_id_idx",
       "auth.sign_in_policy",

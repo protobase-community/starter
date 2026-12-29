@@ -51,6 +51,9 @@ Your first table, a list of customers for example:
   `bun run db:migrate`. Never edit a migration that has run. For a new table, `bun run protobase scaffold
   <connection string> <schema.table> --ui` reads the table and writes its `data.ts` and `ui.ts`, which you then adjust.
 - **Sign-in and accounts** are the `auth` of `protobase.config.ts`, on Better Auth ([Login](https://docs.protobase.net/reference/auth/)).
+- **Device sign-in and MCP** are enabled so clients can read records at `/api/mcp` and ask you to approve each
+  change. To turn both off, remove `auth.signInDevices`, `auth.mcp` and `mcpEndpoint` from `protobase.config.ts`,
+  then run `bun run protobase migration --off keep` and `bun run db:migrate`.
 - **Coding agents.** [AGENTS.md](AGENTS.md) holds the rules an assistant follows when it changes the app.
 - **Data from anywhere.** `test/locales.test.ts` checks that a first table like the customers above takes names,
   addresses, postal codes and phone numbers from many countries and scripts. Plain `f.text()` fields take them all; a
@@ -72,7 +75,7 @@ GitHub repository**. Protobase keeps the app in sync with the repository and dep
 `config/<name>/data.ts` and its screens in `config/<name>/ui.ts`, all exported from `config/index.ts`, and
 `protobase dev` and `protobase serve` serve the API and the app from them.
 
-- Tested with Protobase **0.158.1**, and CI runs against it. The app is bundled: the `@protobase/*` packages are dev
+- Tested with Protobase **0.171.0**, and CI runs against it. The app is bundled: the `@protobase/*` packages are dev
   dependencies in the caret range of that release, and dev, the build and the database commands use the
   CLI's own copies, so a newer CLI within the range updates the app with no change to its files. `tsconfig.json`
   extends the `.protobase/tsconfig.json` that `protobase types` writes, so the editor types the CLI's copies too.

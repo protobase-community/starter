@@ -2,12 +2,11 @@ import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadProjectAuth } from '@protobase/cli/auth'
 import { configExports, createAdmin } from '@protobase/server'
+import { buildAuthenticator, plainStoreDb } from '@protobase/server/internal'
+import settings from '../protobase.config'
 import * as config from './index'
 
-// Protobase's own check that each example starts, run here against the pinned release through its public API: the
-// app's admin API built with createAdmin over its own sign-in, as protobase.config.ts describes it, so a startup check
-// such as an owner field that must hold the user ids refuses here instead of on the app's first start. Building the API
-// reaches no database.
+// Build the API with the app's sign-in and MCP scope checks, without serving requests.
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
@@ -33,10 +32,9 @@ describe('the app', () => {
         ...(userMenu && { userMenu }),
         bottomBars,
         subscriptions,
-        db: {} as never,
-        authenticate: () => {
-          throw new Error('No requests in this test')
-        },
+        db: plainStoreDb(auth),
+        authenticate: buildAuthenticator(settings.authenticate, auth),
+        options: { mcp: settings.mcpEndpoint },
         auth,
       })
     expect(build).not.toThrow()

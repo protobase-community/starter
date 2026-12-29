@@ -6,7 +6,10 @@ export default defineConfig({
   auth: {
     // No defaultRole on purpose: every account is created with an explicit role (`protobase users create --role`).
     roles: ['admin'],
+    signInDevices: true,
+    mcp: true,
   },
+  mcpEndpoint: { writes: true },
   // Every user works in tenant 1, which access rules can compare with an organization_id column.
   authenticate: { tenant: 1 },
 })
