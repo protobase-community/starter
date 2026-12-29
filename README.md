@@ -7,18 +7,37 @@ its admin screens. New to Protobase? The [getting started](https://docs.protobas
 
 ## Run it locally
 
-You need [Bun](https://bun.sh) 1.4 and Docker.
+Use the release dev image for the app and Docker Compose for Postgres. The image provides
+Protobase, the host libraries and TypeScript in `/workspace/node_modules`. Mount your checkout
+one directory below them so the app and the CLI resolve the same packages.
+
+From the repository root on Linux or with host networking enabled, start the database and
+open a shell in the dev image.
 
 ```sh
-bun install
-bun run db:up                     # Postgres 18 in Docker on port 55432; creates .env from .env.example
-bun run db:migrate
-bun run protobase skill install   # gives Claude Code, Codex and other agents the Protobase docs of this version
-bun run protobase users create you@example.com --role admin --generate-password
-bun run dev                       # open the address it prints
+test -f .env || cp .env.example .env
+docker compose up -d --wait
+docker run --rm -it --network host -v "$PWD:/workspace/app" -w /workspace/app \
+  --entrypoint sh ghcr.io/prototeamhq/protobase-dev:0.171.0
 ```
 
-Set your own `PROTOBASE_SECRET` in `.env` (`openssl rand -base64 32`). `bun run db:down` stops the database.
+Set your own `PROTOBASE_SECRET` in `.env` (`openssl rand -base64 32`). In the container, run
+
+```sh
+bun run db:migrate
+bun run protobase types
+bun run protobase skill install
+bun run protobase users create you@example.com --role admin --generate-password
+bun run dev
+```
+
+Open the address printed by `dev`. For editor types, attach your editor to the running container
+and open `/workspace/app`. Run `docker compose down` on the host when you finish.
+
+The blank starter needs no install. Add only your own packages to `dependencies` and your own
+test tools to `devDependencies`. Run `bun install --omit=peer` in the container and commit
+`package.json` and the resulting `bun.lock`. The image supplies framework and host peers,
+including React. Declare any other peers your packages need explicitly.
 
 ## Use it as a template
 
@@ -73,15 +92,11 @@ GitHub repository**. Protobase keeps the app in sync with the repository and dep
 `config/<name>/data.ts` and its screens in `config/<name>/ui.ts`, all exported from `config/index.ts`, and
 `protobase dev` and `protobase serve` serve the API and the app from them.
 
-- Tested with Protobase **0.171.0**, and CI runs against it. The app is bundled: the `@protobase/*` packages are dev
-  dependencies in the caret range of that release, and dev, the build and the database commands use the
-  CLI's own copies, so a newer CLI within the range updates the app with no change to its files. `tsconfig.json`
-  extends the `.protobase/tsconfig.json` that `protobase types` writes, so the editor types the CLI's copies too.
-  To move a copy of your own outside the range, set the new range on each `@protobase/*` package, run `bun install`,
-  then run `bun run protobase migration` and commit the snapshot and any migrations it writes. `bun run db:migrate`
-  applies the SQL files and the framework steps recorded in the snapshot. Run the same checks as CI before
-  deploying. The [release notes](https://github.com/PrototeamHQ/protobase/releases) say what changed.
-  [Versioning](https://docs.protobase.net/reference/versioning/) says how bundled and locked apps differ.
+- Tested with Protobase **0.171.0**. Cloud supplies the release and its tools. A release change
+  leaves the app's package files alone. To test a different release locally, change the dev image tag,
+  run `bun run protobase migration` and commit the snapshot and any migrations it writes.
+  `bun run db:migrate` applies the SQL files and framework steps. Run the same checks as CI
+  before deploying. The [release notes](https://github.com/PrototeamHQ/protobase/releases) say what changed.
 - Docs: [docs.protobase.net](https://docs.protobase.net). Source and issues: [PrototeamHQ/protobase](https://github.com/PrototeamHQ/protobase).
 - This app started as an example in Protobase's repository; its history came with it.
 - The same app is the `scratch` preset that new Protobase apps can start from ([`@protobase/presets`](https://github.com/PrototeamHQ/protobase/tree/main/packages/presets)).

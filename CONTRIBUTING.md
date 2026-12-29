@@ -12,14 +12,8 @@ than in this app, belongs in [Protobase's issues](https://github.com/PrototeamHQ
 ## Making a change
 
 1. Fork the repository and create a branch.
-2. Set it up as the [README](README.md#run-it-locally) says:
-
-   ```sh
-   bun install
-   bun run db:up
-   bun run db:migrate
-   ```
-
+2. Follow [Run it locally](README.md#run-it-locally) to start Postgres and open the project in
+   the release dev image. Run the app commands and checks in that container.
 3. Make your change. A change to the database is a new migration in `db/migrations/`, numbered after the last one;
    never edit one that exists. [AGENTS.md](AGENTS.md) has the rules this app follows.
 4. Check it with `bun run typecheck`, `bun run build` and `bun run doctor`, as CI does.
