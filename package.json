@@ -33,12 +33,12 @@
     "react": "^19.3.0"
   },
   "devDependencies": {
-    "@protobase/cli": "^0.158.1",
-    "@protobase/config": "^0.158.1",
-    "@protobase/layout": "^0.158.1",
-    "@protobase/schema": "^0.158.1",
-    "@protobase/server": "^0.158.1",
-    "@protobase/ui": "^0.158.1",
+    "@protobase/cli": "^0.171.0",
+    "@protobase/config": "^0.171.0",
+    "@protobase/layout": "^0.171.0",
+    "@protobase/schema": "^0.171.0",
+    "@protobase/server": "^0.171.0",
+    "@protobase/ui": "^0.171.0",
     "@types/node": "^22.20.5",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.0",
