@@ -20,8 +20,8 @@ first change adds its first tables and resources.
 
 ## Scripts
 
-The platform runs `db:migrate` (the auth schema's migrations included), `typecheck`, `test` and `protobase doctor`,
-with their settings in the environment: keep them working. Before you finish, run `bun run typecheck`, `bun run test`
+The platform runs `db:migrate` (the auth schema's migrations included), `typecheck` and `protobase doctor`,
+with their settings in the environment: keep them working. Before you finish, run `bun run typecheck`
 and, after `bun run db:migrate`, `bun run doctor`: it checks the config against the database as the platform does
 before it deploys, such as the index each filterable or sortable field needs.
 

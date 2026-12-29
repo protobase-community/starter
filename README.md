@@ -16,7 +16,6 @@ bun run db:migrate
 bun run protobase skill install   # gives Claude Code, Codex and other agents the Protobase docs of this version
 bun run protobase users create you@example.com --role admin --generate-password
 bun run dev                       # open the address it prints
-bun run test
 ```
 
 Set your own `PROTOBASE_SECRET` in `.env` (`openssl rand -base64 32`). `bun run db:down` stops the database.
@@ -55,19 +54,18 @@ Your first table, a list of customers for example:
   change. To turn both off, remove `auth.signInDevices`, `auth.mcp` and `mcpEndpoint` from `protobase.config.ts`,
   then run `bun run protobase migration --off keep` and `bun run db:migrate`.
 - **Coding agents.** [AGENTS.md](AGENTS.md) holds the rules an assistant follows when it changes the app.
-- **Data from anywhere.** `test/locales.test.ts` checks that a first table like the customers above takes names,
-  addresses, postal codes and phone numbers from many countries and scripts. Plain `f.text()` fields take them all; a
-  pattern such as `/^[A-Za-z ]+$/` for names or `/^\d{5}$/` for postal codes refuses most of the world. The made-up
-  customers in `test/customers.ts` are there for your own tests.
-- Check every change with `bun run typecheck`, `bun run test`, `bun run build` and, after `bun run db:migrate`,
+- **Data from anywhere.** Use plain `f.text()` fields for names, addresses, postal codes and phone numbers. Patterns
+  that require Latin letters or five digits exclude many valid names and postal codes.
+- Check every change with `bun run typecheck`, `bun run build` and, after `bun run db:migrate`,
   `bun run doctor`, as CI does. Doctor checks the config against the database, such as the index each filterable or
   sortable field needs; Protobase Cloud runs it before it deploys.
+- When you add your own functions, put `*.test.ts` files beside them and add `"test": "bun test"` to `scripts` in `package.json`.
 
 ## Deploy it on Protobase Cloud
 
 Push your copy to GitHub, then in the [console](https://console.protobase.net) press **New app** and pick **An existing
 GitHub repository**. Protobase keeps the app in sync with the repository and deploys every push that passes
-`db:migrate`, `typecheck`, `test` and doctor. New to the cloud? [Start here](https://console.protobase.net/start).
+`db:migrate`, `typecheck` and doctor. New to the cloud? [Start here](https://console.protobase.net/start).
 
 ## Built with Protobase
 

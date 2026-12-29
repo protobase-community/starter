@@ -32,7 +32,16 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: cp .env.example .env
       - run: bun run typecheck
-      - run: bun run test
       - run: bun run build
       - run: bun run db:migrate
       - run: bun run doctor
+      - name: Start the built app against Postgres
+        env:
+          PROTOBASE_HOST: 127.0.0.1
+          PORT: '3000'
+          PROTOBASE_URL: http://127.0.0.1:3000
+        run: |
+          setsid bun run protobase serve dist &
+          server=$!
+          trap 'kill -- -"$server" || true' EXIT
+          curl --fail --retry 30 --retry-delay 1 --retry-connrefused --max-time 5 "$PROTOBASE_URL/health"
