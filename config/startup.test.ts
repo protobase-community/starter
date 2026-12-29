@@ -1,12 +1,15 @@
 import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadProjectAuth } from '@protobase/cli/auth'
-import { configExports, createAdmin } from '@protobase/server'
-import { buildAuthenticator, plainStoreDb } from '@protobase/server/internal'
+import { configExports, createAdmin, type BetterAuthAuthenticator } from '@protobase/server'
 import settings from '../protobase.config'
 import * as config from './index'
 
-// Build the API with the app's sign-in and MCP scope checks, without serving requests.
+// Build the API with the app's sign-in. Neither API nor MCP requests run in this test.
+const noRequests = () => {
+  throw new Error('No requests in this test')
+}
+const authenticate: BetterAuthAuthenticator = Object.assign(noRequests, { forScope: () => noRequests })
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
@@ -32,8 +35,8 @@ describe('the app', () => {
         ...(userMenu && { userMenu }),
         bottomBars,
         subscriptions,
-        db: plainStoreDb(auth),
-        authenticate: buildAuthenticator(settings.authenticate, auth),
+        db: auth.options.database.db,
+        authenticate,
         options: { mcp: settings.mcpEndpoint },
         auth,
       })
