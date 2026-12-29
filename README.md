@@ -55,10 +55,8 @@ Your first table, a list of customers for example:
   change. To turn both off, remove `auth.signInDevices`, `auth.mcp` and `mcpEndpoint` from `protobase.config.ts`,
   then run `bun run protobase migration --off keep` and `bun run db:migrate`.
 - **Coding agents.** [AGENTS.md](AGENTS.md) holds the rules an assistant follows when it changes the app.
-- **Data from anywhere.** `test/locales.test.ts` checks that a first table like the customers above takes names,
-  addresses, postal codes and phone numbers from many countries and scripts. Plain `f.text()` fields take them all; a
-  pattern such as `/^[A-Za-z ]+$/` for names or `/^\d{5}$/` for postal codes refuses most of the world. The made-up
-  customers in `test/customers.ts` are there for your own tests.
+- **Data from anywhere.** Use plain `f.text()` fields for names, addresses, postal codes and phone numbers. Patterns
+  that require Latin letters or five digits exclude many valid names and postal codes.
 - Check every change with `bun run typecheck`, `bun run test`, `bun run build` and, after `bun run db:migrate`,
   `bun run doctor`, as CI does. Doctor checks the config against the database, such as the index each filterable or
   sortable field needs; Protobase Cloud runs it before it deploys.
