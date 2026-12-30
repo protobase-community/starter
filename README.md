@@ -7,9 +7,11 @@ its admin screens. New to Protobase? The [getting started](https://docs.protobas
 
 ## Run it locally
 
-You need [Bun](https://bun.sh) 1.4 and Docker.
+You need [Bun](https://bun.sh) 1.4 and Docker. The `protobase` command and TypeScript are installed once, globally, and
+run every app; the app itself installs only `@protobase/types`, which gives your editor and `tsc` their types.
 
 ```sh
+bun add --global @protobase/cli@^0.172.0 typescript@^7.0.2
 bun install
 bun run db:up                     # Postgres 18 in Docker on port 55432; creates .env from .env.example
 bun run db:migrate
@@ -19,6 +21,16 @@ bun run dev                       # open the address it prints
 ```
 
 Set your own `PROTOBASE_SECRET` in `.env` (`openssl rand -base64 32`). `bun run db:down` stops the database.
+
+The Protobase dev image has the same command and TypeScript, so you can run the app in it instead of installing them.
+After `bun install` and `bun run db:up`, on Linux or with Docker's host networking turned on:
+
+```sh
+docker run --rm -it --network host -v "$PWD:/workspace/app" -w /workspace/app \
+  ghcr.io/prototeamhq/protobase-dev:0.172.0 bash
+```
+
+Then run the other commands in that shell. Keep the app under `/workspace`, where the image has its packages.
 
 ## Use it as a template
 
@@ -60,6 +72,7 @@ Your first table, a list of customers for example:
   `bun run doctor`, as CI does. Doctor checks the config against the database, such as the index each filterable or
   sortable field needs; Protobase Cloud runs it before it deploys.
 - When you add your own functions, put `*.test.ts` files beside them and add `"test": "bun test"` to `scripts` in `package.json`.
+  `@protobase/types` has no code, so run tests that import the config or a `@protobase/*` package in the dev image.
 
 ## Deploy it on Protobase Cloud
 
@@ -73,12 +86,13 @@ GitHub repository**. Protobase keeps the app in sync with the repository and dep
 `config/<name>/data.ts` and its screens in `config/<name>/ui.ts`, all exported from `config/index.ts`, and
 `protobase dev` and `protobase serve` serve the API and the app from them.
 
-- Tested with Protobase **0.171.0**, and CI runs against it. The app is bundled: the `@protobase/*` packages are dev
-  dependencies in the caret range of that release, and dev, the build and the database commands use the
-  CLI's own copies, so a newer CLI within the range updates the app with no change to its files. `tsconfig.json`
-  extends the `.protobase/tsconfig.json` that `protobase types` writes, so the editor types the CLI's copies too.
-  To move a copy of your own outside the range, set the new range on each `@protobase/*` package, run `bun install`,
-  then run `bun run protobase migration` and commit the snapshot and any migrations it writes. `bun run db:migrate`
+- Tested with Protobase **0.172.0**, and CI runs in the dev image of that release. The framework's code comes from the
+  `protobase` command that runs the app, so a newer one within the range of `@protobase/types` in `package.json`
+  updates the app with no change to its files. `tsconfig.json` extends the one in `@protobase/types`, and
+  `protobase types` adds the app's own resource names.
+  To move a copy of your own outside the range, install the new `@protobase/cli`, set the new range on
+  `@protobase/types` and the new image in `.github/workflows/ci.yml`, run `bun install`, then run
+  `bun run protobase migration` and commit the snapshot and any migrations it writes. `bun run db:migrate`
   applies the SQL files and the framework steps recorded in the snapshot. Run the same checks as CI before
   deploying. The [release notes](https://github.com/PrototeamHQ/protobase/releases) say what changed.
   [Versioning](https://docs.protobase.net/reference/versioning/) says how bundled and locked apps differ.
